@@ -15,20 +15,20 @@ import com.freecrm.utility.ScreenshotUtility;
 
 public class LoginPage extends Base {
 
-	@FindBy(name = "email")
+	@FindBy(id = "email")
 	WebElement emailInput;
 
-	@FindBy(name = "password")
+	@FindBy(id = "password")
 	WebElement passwordInput;
 
-	@FindBy(xpath = "//div[text()='Login']")
+	@FindBy(xpath = "//button[@type='submit']")
 	WebElement loginButton;
 
 	@FindBy(xpath = "//a[text()='Sign Up']")
 	WebElement signUpLink;
 
-	private By invalidLoginErrorLocator = By
-			.xpath("//div[text()='Something went wrong...']/following-sibling::p[contains(text(),'Invalid')]");
+	private By invalidLoginErrorLocator = By.xpath(
+			"//strong[text()='Something went wrong...']/following-sibling::span[contains(text(),'Invalid request')]");
 
 	public LoginPage() {
 		PageFactory.initElements(getDriver(), this);
